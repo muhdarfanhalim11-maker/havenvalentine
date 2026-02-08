@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will you be my Valentine?</title>
+  <style>
+ body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: flex-start;   /* start at top */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe4ec, #fff7f0);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 12px;        /* top space + side space */
+}
+    .card {
+      background: white;
+      padding: 28px 26px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      text-align: center;
+      width: min(420px, 92vw);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0 0 18px; opacity: 0.8; }
+
+    .btns {
+      position: relative;
+      height: 90px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.10);
+      user-select: none;
+    }
+    button:active { transform: translateY(1px); }
+
+    #yesBtn {
+      background: #ff4d8d;
+      color: white;
+      position: absolute;
+      left: 35%;
+      top: 18px;
+    }
+
+    #noBtn {
+      background: #e9e9ef;
+      color: #333;
+      position: absolute;
+      left: 55%;
+      top: 18px;
+    }
+
+    .success {
+      display: none;
+      margin-top: 14px;
+      font-size: 18px;
+    }
+    .success strong { color: #ff2f7d; }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.75;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="question">Will you be my Valentine? 💘</h1>
+    <p id="sub">I have a very serious question.</p>
+
+    <div class="btns" id="arena">
+      <button id="yesBtn">Yes 😌</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="hint" id="hint"></div>
+
+    <div class="success" id="success">
+      <div style="font-size:18px; margin-bottom:10px;">
+        <strong>You’re officially my Valentine 💗</strong>
+      </div>
+
+      <!-- optional meme image placeholder (put a real image URL below) -->
+<img src="cat.jpg"
+     style="max-width:320px; width:100%; border-radius:12px; display:block; margin:10px auto; height:auto;">
+      <div style="text-align:left; background:#fff0f6; padding:14px; border-radius:14px;">
+        <div style="font-weight:700; margin-bottom:8px;">💌 Reservation Confirmation</div>
+        <div>✅ Reserved for: <b>Feb 14</b></div>
+        <div>🕖 Time: <b>Evening</b> (we can adjust)</div>
+
+        <hr style="border:none; border-top:1px solid rgba(0,0,0,0.1); margin:10px 0;">
+
+        <div style="font-weight:700; margin-bottom:6px;">📍 The Plan (soft launch)</div>
+        <ul style="margin:6px 0 10px 18px; padding:0;">
+          <li>🍣 Sushi dinner — 4:30 PM</li>
+          <li>⛸️ Ice skating — 6:30-ish</li>
+          <li>🎬 Movie night — <b>your choice</b> (with snacks)</li>
+        </ul>
+
+        <div style="font-weight:700; margin-bottom:6px;">👗 Attire vibe</div>
+        <div>Pink & white theme 💗 I’ll wear <b>pink + white</b>. You wear whatever makes you feel pretty & comfy.</div>
+
+        <div style="margin-top:10px; font-size:14px; opacity:0.85;">
+          I’m so lucky it’s you. 💘
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const arena = document.getElementById("arena");
+    const hint = document.getElementById("hint");
+    const question = document.getElementById("question");
+    const sub = document.getElementById("sub");
+    const success = document.getElementById("success");
+
+    let noCount = 0;
+
+    const messages = [
+      "Hmm… are you sure? 😗",
+      "No button seems not working today… 🤨",
+      "HAVEN MARIE BADER !!",
+      "That’s not the right answer Haven 😭",
+      "Okay but like… imagine how cute our date would be 🥺",
+      "I’m gonna pretend I didn’t see that 😌",
+      "Try again. For science. 🧪",
+      "My heart says you meant YES 💗"
+    ];
+
+    function moveNoButton() {
+      const rect = arena.getBoundingClientRect();
+      const maxX = rect.width - noBtn.offsetWidth;
+      const maxY = rect.height - noBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      hint.textContent = messages[Math.min(noCount, messages.length) - 1];
+      moveNoButton();
+
+      const scale = 1 + Math.min(noCount * 0.08, 0.6);
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.textContent = "YAYYYYY!! CONFIRMED ✅💘";
+      sub.textContent = "Your Valentine reservation is officially locked in. No cancellations, non-refundable HIHI 😌";
+      hint.textContent = "";
+      success.style.display = "block";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+    });
+
+    moveNoButton();
+  </script>
+</body>
+</html>
